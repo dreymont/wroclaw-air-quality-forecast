@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+data/*.csv
+data/*.xlsx
+data/20*/
+.idea/
+.vscode/
+.DS_Store
+*.egg-info/
