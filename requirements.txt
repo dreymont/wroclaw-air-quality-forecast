@@ -1,4 +1,6 @@
 fastapi==0.162.2
+httpx2==2.17.0
+joblib==1.6.0
 jupyter==1.1.1
 lightgbm==4.7.0
 matplotlib==3.11.2
@@ -6,6 +8,7 @@ numpy==2.5.4
 openpyxl==3.1.5
 optuna==5.0.0
 pandas==3.1.1
+pydantic==2.14.3
 pytest==9.2.0
 requests==2.34.2
 ruff==0.17.6
