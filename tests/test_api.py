@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from aqforecast.api import EXAMPLE_REQUEST, create_app
 from aqforecast.features import WEATHER_INPUTS, build_dataset
-from aqforecast.model import train_model
+from aqforecast.final_model import train_model
 
 REQUEST = {
     "date": "2025-01-08",
@@ -99,6 +99,9 @@ def test_example_request_is_valid_and_shown_in_docs():
     response = client.post("/forecast", json=EXAMPLE_REQUEST)
 
     assert schema["ForecastRequest"]["examples"] == [EXAMPLE_REQUEST]
+    assert schema["ForecastResponse"]["examples"] == [
+        {"date": "2025-01-16", "pm2_5": 15.3}
+    ]
     assert response.status_code == 200
 
 

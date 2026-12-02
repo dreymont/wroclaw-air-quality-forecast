@@ -5,8 +5,8 @@ from pathlib import Path
 import pandas as pd
 
 from aqforecast.gios import hourly_to_daily, read_station
+from aqforecast.paths import DATA_DIR
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 STATION = "DsWrocWybCon"
 YEARS = range(2019, 2026)
 POLLUTANTS = {"pm2_5": "PM25", "pm10": "PM10"}

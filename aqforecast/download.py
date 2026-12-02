@@ -8,8 +8,9 @@ from datetime import date
 from pathlib import Path
 
 from aqforecast.open_meteo import WROCLAW, fetch_air_quality, fetch_weather, to_daily
+from aqforecast.paths import DATA_DIR
 
-OUTPUT = Path(__file__).resolve().parent.parent / "data" / "daily.csv"
+OUTPUT = DATA_DIR / "daily.csv"
 
 
 def main(start: date, end: date) -> Path:

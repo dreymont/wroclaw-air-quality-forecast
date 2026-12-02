@@ -71,6 +71,10 @@ class ForecastRequest(BaseModel):
 
 
 class ForecastResponse(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={"examples": [{"date": "2025-01-16", "pm2_5": 15.3}]}
+    )
+
     date: datetime.date = Field(description="Forecast day.")
     pm2_5: float = Field(
         description="Forecast daily mean PM2.5 [µg/m³] at GIOŚ station DsWrocWybCon."

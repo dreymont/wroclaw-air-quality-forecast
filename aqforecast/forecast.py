@@ -26,7 +26,8 @@ def forecast_inputs(
     """One row of model inputs for `date`, built like the training data."""
     if len(pm_last_7_days) != HISTORY_DAYS:
         raise ValueError(
-            f"Expected PM2.5 for exactly {HISTORY_DAYS} previous days, got {len(pm_last_7_days)}"
+            f"Expected PM2.5 for exactly {HISTORY_DAYS} previous days, "
+            f"got {len(pm_last_7_days)}"
         )
 
     days = pd.date_range(end=date, periods=HISTORY_DAYS + 1, freq="D")

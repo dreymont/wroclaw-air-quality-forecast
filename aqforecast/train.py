@@ -6,11 +6,8 @@ import joblib
 import pandas as pd
 
 from aqforecast.features import build_dataset
-from aqforecast.model import train_model
-
-PROJECT_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = PROJECT_DIR / "data"
-MODEL_PATH = PROJECT_DIR / "models" / "forest.joblib"
+from aqforecast.final_model import train_model
+from aqforecast.paths import DATA_DIR, MODEL_PATH
 
 
 def main() -> Path:

@@ -6,7 +6,7 @@ import joblib
 
 from aqforecast.api import create_app
 from aqforecast.forecast import Regressor
-from aqforecast.train import MODEL_PATH
+from aqforecast.paths import MODEL_PATH
 
 
 def load_model(path: Path = MODEL_PATH) -> Regressor:

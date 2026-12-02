@@ -1,6 +1,6 @@
 import pandas as pd
 
-from aqforecast.model import train_model
+from aqforecast.final_model import train_model
 
 
 def test_train_model_uses_all_inputs_except_target():
