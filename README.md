@@ -162,7 +162,7 @@ Unrealistic values (for example negative PM2.5, humidity above 100, NaN) return 
 aqforecast/          Python package
   open_meteo.py      download weather and CAMS from Open-Meteo
   download.py        script: save data/daily.parquet
-  gios.py            read GIOŚ hourly files, daily means
+  gios.py            read GIOŚ hourly files, daily means (pandas, with a DuckDB SQL cross-check)
   build_target.py    script: save data/target_daily.parquet
   hours.py           shared day boundaries
   features.py        lag, calendar and weather features
@@ -187,3 +187,17 @@ Dockerfile           API image (uses requirements-api.txt)
 - Use real weather forecasts as inputs, for example from the Open-Meteo Previous Runs API, to measure true forecast performance.
 - Retrain regularly as new data arrives, and watch for drift like in winter 2025.
 - Add PM10 as a second target.
+
+
+## Data formats and a SQL cross-check
+
+**Parquet.** The project stores its data files as Parquet instead of CSV. Parquet keeps column types (dates stay dates), is compressed, and can read single columns. I measured both formats:
+
+| File | CSV / Excel | Parquet |
+| --- | --- | --- |
+| Model dataset (2,444 rows × 13 columns) | 462 KB, read in 2.5 ms | 204 KB, read in 3.2 ms |
+| Hourly GIOŚ PM2.5, all stations, 2025 | 4,708 KB (Excel), read in about 3.5 s | 1,422 KB, read in 7.7 ms |
+
+For the small dataset Parquet is smaller but not faster, because fixed overhead dominates. For the hourly GIOŚ file it is 70% smaller and about 450 times faster to read than Excel. The measurements are in `notebooks/02_features.ipynb`.
+
+**DuckDB.** The hourly-to-daily aggregation of GIOŚ data is written twice: in pandas (`hourly_to_daily`, used by the pipeline) and in SQL with DuckDB (`hourly_to_daily_sql`). Tests check that both return identical daily series (same days, values, name and frequency), including the hour ending at midnight, days with fewer than 18 valid hours, and a day with no hourly rows at all, which both return as missing. The SQL version supports only timezone-naive timestamps and raises an error otherwise. Two independent implementations that must agree make a bug in either one visible.
