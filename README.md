@@ -34,7 +34,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .                                      # makes aqforecast importable from notebooks/
 
-python -m aqforecast.download 2019-01-01 2025-12-31   # weather + CAMS -> data/daily.csv
+python -m aqforecast.download 2019-01-01 2025-12-31   # weather + CAMS -> data/daily.parquet
 ```
 
 GIOŚ data must be downloaded by hand:
@@ -55,12 +55,12 @@ data/2025/2025_PM10_1g.xlsx
 Then:
 
 ```bash
-python -m aqforecast.build_target   # GIOŚ files -> data/target_daily.csv
+python -m aqforecast.build_target   # GIOŚ files -> data/target_daily.parquet
 python -m aqforecast.train          # trains on 2019–2025 -> models/forest.joblib
 pytest
 ```
 
-Note that the notebooks then use the CSV files in `data/`. The files in `data/` are not committed.
+Note that the notebooks then use the Parquet files in `data/`. The files in `data/` are not committed.
 
 **Open-Meteo data can change.** Historical data can be revised, so a later download may give slightly different numbers. The results below use weather data downloaded on 27 November 2026.
 
@@ -161,9 +161,9 @@ Unrealistic values (for example negative PM2.5, humidity above 100, NaN) return 
 ```
 aqforecast/          Python package
   open_meteo.py      download weather and CAMS from Open-Meteo
-  download.py        script: save data/daily.csv
+  download.py        script: save data/daily.parquet
   gios.py            read GIOŚ hourly files, daily means
-  build_target.py    script: save data/target_daily.csv
+  build_target.py    script: save data/target_daily.parquet
   hours.py           shared day boundaries
   features.py        lag, calendar and weather features
   modelling.py       year split, walk-forward folds, metrics
@@ -173,7 +173,7 @@ aqforecast/          Python package
   forecast.py        model inputs for one forecast day
   api.py             FastAPI app
   serve.py           loads the model and starts the app
-  paths.py           project folders
+  paths.py           project folders and data files
 tests/               pytest tests
 notebooks/           00 data sources, 01 exploratory analysis, 02 features, 03 models
 models/              trained model (committed)

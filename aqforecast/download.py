@@ -1,4 +1,4 @@
-"""Download Wrocław weather and air-quality history and save daily data to data/daily.csv.
+"""Download Wrocław weather and air-quality history and save daily data to data/daily.parquet.
 
 Usage: python -m aqforecast.download 2019-01-01 2025-12-31
 """
@@ -8,9 +8,9 @@ from datetime import date
 from pathlib import Path
 
 from aqforecast.open_meteo import WROCLAW, fetch_air_quality, fetch_weather, to_daily
-from aqforecast.paths import DATA_DIR
+from aqforecast.paths import DAILY_PATH
 
-OUTPUT = DATA_DIR / "daily.csv"
+OUTPUT = DAILY_PATH
 
 
 def main(start: date, end: date) -> Path:
@@ -18,7 +18,7 @@ def main(start: date, end: date) -> Path:
     air = to_daily(fetch_air_quality(WROCLAW, start, end))
     daily = weather.join(air, how="inner")
     OUTPUT.parent.mkdir(exist_ok=True)
-    daily.to_csv(OUTPUT)
+    daily.to_parquet(OUTPUT)
     return OUTPUT
 
 

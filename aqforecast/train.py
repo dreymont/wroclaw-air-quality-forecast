@@ -7,16 +7,12 @@ import pandas as pd
 
 from aqforecast.features import build_dataset
 from aqforecast.final_model import train_model
-from aqforecast.paths import DATA_DIR, MODEL_PATH
+from aqforecast.paths import DAILY_PATH, MODEL_PATH, TARGET_PATH
 
 
 def main() -> Path:
-    weather = pd.read_csv(
-        DATA_DIR / "daily.csv", parse_dates=["time"], index_col="time"
-    )
-    target = pd.read_csv(
-        DATA_DIR / "target_daily.csv", parse_dates=["time"], index_col="time"
-    )
+    weather = pd.read_parquet(DAILY_PATH)
+    target = pd.read_parquet(TARGET_PATH)
     model = train_model(build_dataset(weather, target["pm2_5"]))
 
     MODEL_PATH.parent.mkdir(exist_ok=True)

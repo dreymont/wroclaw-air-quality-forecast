@@ -17,3 +17,5 @@ scipy==1.18.1
 seaborn==0.13.2
 shap==0.54.1
 uvicorn==0.54.0
+duckdb==2.0.1
+pyarrow==26.0.1

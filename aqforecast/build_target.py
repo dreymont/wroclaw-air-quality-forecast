@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 from aqforecast.gios import hourly_to_daily, read_station
-from aqforecast.paths import DATA_DIR
+from aqforecast.paths import DATA_DIR, TARGET_PATH
 
 STATION = "DsWrocWybCon"
 YEARS = range(2019, 2026)
@@ -21,8 +21,8 @@ def main(data_dir: Path = DATA_DIR) -> Path:
         )
         daily[column] = hourly_to_daily(hourly)
 
-    path = data_dir / "target_daily.csv"
-    pd.DataFrame(daily).to_csv(path, index_label="time")
+    path = data_dir / TARGET_PATH.name
+    pd.DataFrame(daily).rename_axis("time").to_parquet(path)
     return path
 
 
